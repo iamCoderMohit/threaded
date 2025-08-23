@@ -3,26 +3,17 @@ import { useEffect, useState } from "react"
 import PostComment from "./PostComment"
 import PostReply from "./PostReply"
 import ShowReply from "./ShowReply"
+import MDEditor from "@uiw/react-md-editor";
+import CommentLoader from "./CommentLoader"
 
-function ShowComments({ comments, setRefreshComments }: { comments: any, setRefreshComments: any }) {
+function ShowComments({ comments, setRefreshComments, loading }: { comments: any, setRefreshComments: any, loading: any }) {
   const [user, setUser] = useState<{ username: string, email: string }>({ username: "", email: "" })
   const [activeReply, setActiveReply] = useState("")
   const [allReplies, setAllReplies] = useState("")
-  // useEffect(() => {
-  //   async function fetchUser() {
-  //     const res = await axios.get('/api/auth/me', {
-  //       headers: {
-  //         Authorization: `Bearer ${localStorage.getItem('jwt')}`
-  //       }
-  //     })
 
-  //     setUser(res.data.user)
-  //   }
-  //   fetchUser()
-  // }, [])
   return (
     <div>
-      {comments.map((comment: any) => (
+      { comments.map((comment: any) => (
         <div className=" items-center gap-8 mt-5 relative">
           {comment.user.username ? 
           <div className="flex gap-2">
@@ -30,7 +21,9 @@ function ShowComments({ comments, setRefreshComments }: { comments: any, setRefr
             <h1 className="text-white font-semibold">{comment.user.username}</h1>
           </div>
           : null}
-          <h1 className="text-white bg-gray-950 text-lg p-2 rounded-md ml-10">{comment.content}</h1>
+          <div className="text-white text-lg  ml-10 rounded-md">
+            <MDEditor.Markdown source={comment.content} className="rounded-md p-3" />
+          </div>
           {activeReply === comment.id && <PostReply videoId={comment.videoId} parentId={comment.id} setRefreshComments={setRefreshComments} />}
 
             {comment.replies.length > 0 ? <button className="cursor-pointer p-1 text-lg ml-10 mt-2 text-blue-600 hover:bg-gray-700 hover:rounded-md hover:p-1"

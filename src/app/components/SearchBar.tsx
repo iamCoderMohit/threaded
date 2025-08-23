@@ -4,20 +4,19 @@ import axios from "axios";
 import { useState } from "react"
 import { extractYouTubeId } from "../main/page";
 
-function SearchBar({setVideoData, setUrl, url}: {setVideoData: any, setUrl: any, url: any}) {
+function SearchBar({setVideoData, setUrl, url, setLoading}: {setVideoData: any, setUrl: any, url: any, setLoading: any}) {
     
-
-
-
-
     async function handleSearch() {
         const finalUrl = extractYouTubeId(url)
         try {
+            setLoading(true)
             const res = await axios.get(`/api/videos?videoId=${finalUrl}`)
 
             setVideoData(res.data.video)
         } catch (error) {
             console.error(error)
+        } finally{
+            setLoading(false)
         }
     }
 

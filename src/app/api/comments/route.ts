@@ -57,6 +57,11 @@ export async function GET(req: NextRequest, res: NextApiResponse) {
             include: {
                 user: {
                     select: {username: true, email: true}
+                },
+                parent: {
+                    select: {
+                        user: {select: {username: true}}
+                    }
                 }
             }
         })

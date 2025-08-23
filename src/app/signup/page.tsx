@@ -4,15 +4,18 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Spinner from "../components/Spinner";
 
 export default function() {
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const router = useRouter()
+    const [loading, setLoading] = useState(false)
 
     async function handleSubmit() {
         try {
+            setLoading(true)
             const res = await axios.post('/api/auth/signup', {
                 username,
                 email,
@@ -23,6 +26,8 @@ export default function() {
             router.push('/main')
         } catch (error) {
             console.error(error)
+        } finally{
+            setLoading(false)
         }
     }
 
@@ -39,9 +44,9 @@ export default function() {
         <input type="password" placeholder="create a strong password" className="border border-gray-800 rounded-md p-2 w-70" 
         onChange={(e) => setPassword(e.target.value)}
         />
-        <button className="bg-blue-700 rounded-md cursor-pointer"
+        <button className="bg-blue-700 rounded-md cursor-pointer flex items-center justify-center gap-3"
         onClick={handleSubmit}
-        >Sign up</button>
+        >Sign up {loading ? <Spinner /> : null}  </button>
     </div>
   )
 }

@@ -1,6 +1,9 @@
-function ShowVideo({videoData, setShowComments}: {videoData: any, setShowComments: any}) {
+import Loader from "./Loader"
+
+function ShowVideo({videoData, setShowComments, loading}: {videoData: any, setShowComments: any, loading: any}) {
   return (
-    <div className="flex justify-center items-center gap-10">
+    <div>
+      {loading ? <Loader /> : <div className="flex justify-center items-center gap-10">
         <div>
             <img src={videoData.thumbnail} alt="" className="w-100 rounded-md"/>
         </div>
@@ -11,6 +14,7 @@ function ShowVideo({videoData, setShowComments}: {videoData: any, setShowComment
             onClick={() => setShowComments((prev: any) => !prev)}
             >Discuss</button> : null}
         </div>
+    </div> }
     </div>
   )
 }

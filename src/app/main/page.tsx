@@ -4,6 +4,7 @@ import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import ShowVideo from "../components/ShowVideo";
 import Comments from "../components/Comments";
+import PostReply from "../components/PostReply";
 
     export function extractYouTubeId(url: string): string | null {
         // Direct ID case (11-char alphanumeric)
@@ -21,9 +22,10 @@ export default function(){
     const [videoData, setVideoData] = useState([])
     const [url, setUrl] = useState("")
     const [showComments, setShowComments] = useState(false)
+    const [loading, setLoading] = useState(false)
     return <div>
-        <SearchBar setVideoData={setVideoData} setUrl={setUrl} url={url}/>
-        <ShowVideo videoData={videoData} setShowComments={setShowComments} />
+        <SearchBar setVideoData={setVideoData} setUrl={setUrl} url={url} setLoading={setLoading}/>
+        <ShowVideo videoData={videoData} setShowComments={setShowComments} loading={loading} />
 
         {showComments ? <Comments videoId={extractYouTubeId(url)}  /> : null}
     </div>
