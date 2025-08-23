@@ -2,26 +2,39 @@ import { NextRequest, NextResponse } from "next/server"
 import jwt from 'jsonwebtoken'
 const JWT_SECRET = process.env.JWT_SECRET
 
-export default function middlware(req: NextRequest) {
+export interface CustomNextRequest extends NextRequest {
+    user: any;
+}
+
+export default function middlware(req: CustomNextRequest) {
     const jwtToken = req.headers.get("authorization")
 
-    const token = jwtToken?.split(" ")[1]
+    if (!jwtToken) {
+        return Response.json({
+            msg: "please provide a valid jwt"
+        }, {
+            status: 500
+        })
+    }
 
+    const token = jwtToken?.split(" ")[1]
     try {
-        jwt.verify(token, JWT_SECRET)
+        const decoded = jwt.verify(token, JWT_SECRET!)
+        const requestHeaders = new Headers(req.headers)
+        requestHeaders.set("x-user", JSON.stringify(decoded))
+        return NextResponse.next({ request: { headers: requestHeaders }, })
     } catch (error) {
         return Response.json({
-            "msg": "unauthorized"
+            error: "unauthorized"
         }, {
             status: 401
         })
     }
 
-    return NextResponse.next()
+
 }
 
-//was tryna make a validate user middleware which validates the user and stores the details of user via decoding the jwt, and stores it to the req.user (maybe), we need these details later in the comments table
-
 export const config = {
-    matcher: '/api/comments'
+    runtime: 'nodejs',
+    matcher: ['/api/comments', '/api/auth/me']
 }

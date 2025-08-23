@@ -1,7 +1,8 @@
 import { PrismaClient } from "@/generated/prisma";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 const prisma = new PrismaClient()
 import jwt from 'jsonwebtoken'
+import { cookies } from "next/headers";
 const JWT_SECRET = process.env.JWT_SECRET
 
 export async function POST(req: NextRequest) {
@@ -33,6 +34,8 @@ export async function POST(req: NextRequest) {
         return Response.json({
             token
         })
+
+        
 
     } catch (error) {
         return Response.json({

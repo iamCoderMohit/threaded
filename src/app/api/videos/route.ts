@@ -25,10 +25,9 @@ export async function GET(req: NextRequest) {
 
         if (exists) {
             return Response.json({
-                exists
+                video: exists
             })
         }
-
         const res = await axios.get(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${videoId}&key=${API_KEY}
 `)
 
@@ -47,6 +46,8 @@ export async function GET(req: NextRequest) {
     } catch (error) {
         return Response.json({
             error: error
+        }, {
+            status: 500
         })
     }
 }
